@@ -1,0 +1,99 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: 'DM Sans', system-ui, sans-serif;
+  
+  /* Medical Theme Colors */
+  --color-primary-50: #eff6ff;
+  --color-primary-100: #dbeafe;
+  --color-primary-200: #bfdbfe;
+  --color-primary-300: #93c5fd;
+  --color-primary-400: #60a5fa;
+  --color-primary-500: #3b82f6;
+  --color-primary-600: #2563eb;
+  --color-primary-700: #1d4ed8;
+  --color-primary-800: #1e40af;
+  --color-primary-900: #1e3a8a;
+  
+  /* Medical Background Colors */
+  --color-med-bg: #f8fafc;
+  --color-med-card: #ffffff;
+  --color-med-border: #e2e8f0;
+  
+  /* Medical Text Colors */
+  --color-med-text-primary: #0f172a;
+  --color-med-text-secondary: #64748b;
+  
+  /* Medical Status Colors */
+  --color-med-success: #10b981;
+  --color-med-success-light: #d1fae5;
+  --color-med-warning: #f59e0b;
+  --color-med-warning-light: #fef3c7;
+  --color-med-danger: #ef4444;
+  --color-med-danger-light: #fee2e2;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: var(--font-sans);
+  background-color: var(--color-med-bg);
+  color: var(--color-med-text-primary);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+#root {
+  min-height: 100vh;
+  background-color: var(--color-med-bg);
+}
+
+/* Smooth transitions for sidebar and cards */
+.transition-smooth {
+  transition: all 0.2s ease-in-out;
+}
+
+/* Custom scrollbar for sidebar */
+.sidebar-scroll::-webkit-scrollbar {
+  width: 6px;
+}
+.sidebar-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+.sidebar-scroll::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 3px;
+}
+/* ============================= */
+/* 💊 Capsule Intro Animations   */
+/* ============================= */
+
+@keyframes slideCapsule {
+  0% {
+    transform: translateX(40px);
+    opacity: 0;
+  }
+  100% {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+.animate-slide {
+  animation: slideCapsule 1.2s ease forwards;
+}
+
+@keyframes fadeText {
+  0% {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade {
+  animation: fadeText 1.5s ease forwards;
+}
